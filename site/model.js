@@ -1,4 +1,4 @@
-const asText = (value) => value.replace(/[<>[]`]/g, '');
+const asText = (value) => value.replace(/[\\`*_{}\[\]()!<>|\p{Cc}]/gu, (char) => /\p{Cc}/u.test(char) ? ' ' : '\\' + char);
 
 export function analyze([source]) {
   const headings = new Set();

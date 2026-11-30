@@ -7,3 +7,8 @@ test('recognizes repeated titles and ignores fenced examples',()=>{
  assert.match(result,/Line 7: #lost/);
  assert.doesNotMatch(result,/#bad/);
 });
+
+test('escapes decoded formatting and flattens control characters in the export',()=>{
+ const result=analyze(['[bad](#word%0A%3Cimg%3E)']);
+ assert.match(result,/Line 1: #word \\<img\\>/);
+});
