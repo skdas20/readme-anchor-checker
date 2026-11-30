@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {analyze} from '../site/model.js';
+test('recognizes repeated titles and ignores fenced examples',()=>{
+ const result=analyze(['# Setup\n# Setup\n[ok](#setup-1)\n~~~md\n[ignore](#bad)\n~~~\n[broken](#lost)']);
+ assert.match(result,/Checked 2 same-page links; 1 missing/);
+ assert.match(result,/Line 7: #lost/);
+ assert.doesNotMatch(result,/#bad/);
+});
