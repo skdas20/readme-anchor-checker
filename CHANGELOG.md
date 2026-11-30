@@ -1,6 +1,6 @@
 # Changelog
 
- 
+
 ## 1.0.1
 
 - Escape Markdown punctuation and control characters in decoded fragments.
