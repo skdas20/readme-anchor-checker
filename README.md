@@ -20,6 +20,14 @@ Open the demo, select **Load example**, then **Check anchors**. The report ident
 
 Use this GitHub template and clone your copy. Run `npm run build` using Node.js 24 and serve `out/` with any static server. There are no runtime packages.
 
+## How do I run the empty README browser test?
+
+After `npm run build`, serve the repository root (not just `out/`) with
+`python -m http.server 8000 --bind 127.0.0.1`. Open
+[the browser test](http://127.0.0.1:8000/tests/empty-readme.html).
+It should show **PASS** above the app after checking a blank README and
+clearing a README with a broken link.
+
 ## FAQ
 
 **What are the limits?** Supports ordinary inline links and ATX headings. Reference links, custom HTML anchors, and every GitHub rendering edge case are outside this checker.
