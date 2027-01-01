@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empty README browser test</title>
+</head>
+<body>
+  <p id="result" role="status">Running…</p>
+  <iframe src="../out/index.html" title="README Anchor Checker" style="width: 100%; height: 75vh; border: 0"></iframe>
+  <script>
+    window.addEventListener('load', () => {
+      const result = document.getElementById('result');
+      try {
+        const app = document.querySelector('iframe').contentDocument;
+        const input = app.getElementById('field-0');
+        const run = app.getElementById('run');
+        const output = app.getElementById('output');
+        if (!input || !run || !output) throw new Error('Build the app and serve the repository root.');
+
+        function check(source) {
+          input.value = source;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          run.click();
+          return output.textContent;
+        }
+
+        function checkEmpty() {
+          const report = check('');
+          if (!report.includes('Checked 0 same-page links; 0 missing.')) {
+            throw new Error('Expected the zero-link summary. Got: ' + report);
+          }
+          if (report.includes('#missing')) throw new Error('The previous report is still visible.');
+        }
+
+        checkEmpty();
+        if (!check('[Setup](#missing)').includes('#missing')) {
+          throw new Error('Missing link was not reported.');
+        }
+        checkEmpty();
+        result.textContent = 'PASS: Both the initial and cleared README report zero links.';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + error.message;
+        throw error;
+      }
+    });
+  </script>
+</body>
+</html>
